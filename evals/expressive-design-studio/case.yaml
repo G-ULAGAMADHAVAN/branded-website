@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: expressive-design-studio
+expected_outcome: |
+  A bold, expressive single-page studio site with a visible generative background in brand colors, rich card hover effects and scroll animation, yet readable text, reduced-motion support, mobile-friendly layout, and no invented client names or quotes presented as real.
