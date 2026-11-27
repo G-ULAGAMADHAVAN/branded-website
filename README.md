@@ -12,10 +12,41 @@ Each step loads a specialist skill for the craft; this skill holds the rules tha
 
 - **Picks an intensity level** for the brand: *Quiet* (finance, legal, health), *Confident* (SaaS, consultancies) or *Expressive* (agencies, studios, launches). Background strength and animation follow from it.
 - **Builds a design system** as CSS custom properties, including shared motion tokens and a hard `--dur-max` limit per level (600 / 800 / 1200 ms).
-- **Chooses a background** from a menu of 15 styles (flow fields, particles, mesh gradient, perspective grid, dither, globe, liquid glass and more), or uses **your own image, video, code sketch or embed**. See [`references/backgrounds.md`](references/backgrounds.md) and the live [background gallery](https://g-ulagamadhavan.github.io/branded-website/background-gallery.html) ([source](docs/background-gallery.html)).
+- **Chooses a background** from a menu of 15 styles (flow fields, particles, mesh gradient, perspective grid, dither, globe, liquid glass and more), or uses **your own image, video, code sketch or embed**. See [Backgrounds](#backgrounds) below.
 - **Builds trust in:** a clear hero, proof near the top, reachable contact details, accessibility, and **no fabricated testimonials, clients or statistics**. Missing proof becomes a visible placeholder. See [`references/trust-checklist.md`](references/trust-checklist.md).
 - **Animates with purpose,** using only `transform` and `opacity`, respecting `prefers-reduced-motion`, with the background paused when the tab is hidden.
 - **Runs required checks** before finishing, including [`scripts/check_motion.py`](scripts/check_motion.py), which flags any CSS animation longer than the level allows, and reports them in a checks table.
+
+## Backgrounds
+
+The skill picks one of 15 background styles to match the brand, or uses your own image, video, code sketch or embed.
+
+| | | |
+|:---:|:---:|:---:|
+| <img src="docs/previews/01-flow-lines.gif" width="250" alt="Flow lines"><br>**01 Flow lines** · L1–L3 | <img src="docs/previews/02-particles.gif" width="250" alt="Particles"><br>**02 Particles** · L2–L3 | <img src="docs/previews/03-mesh-gradient.gif" width="250" alt="Mesh gradient"><br>**03 Mesh gradient** · L1–L2 |
+| <img src="docs/previews/04-atmospheric-light.gif" width="250" alt="Atmospheric light"><br>**04 Atmospheric light** · L2–L3 | <img src="docs/previews/05-perspective-grid.gif" width="250" alt="Perspective grid"><br>**05 Perspective grid** · L2–L3 | <img src="docs/previews/06-dither.gif" width="250" alt="Dither"><br>**06 Dither / pixel** · L2–L3 |
+| <img src="docs/previews/07-laser-beam.gif" width="250" alt="Laser beam"><br>**07 Laser beam** · L3 | <img src="docs/previews/08-preset-waves.gif" width="250" alt="Preset waves"><br>**08 Preset waves** · L1–L3 | <img src="docs/previews/09-designer-scene.gif" width="250" alt="Designer scene"><br>**09 Designer scene** · L2–L3 |
+| <img src="docs/previews/10-gooey-blobs.gif" width="250" alt="Gooey blobs"><br>**10 Gooey blobs** · L2–L3 | <img src="docs/previews/11-contour-lines.gif" width="250" alt="Contour lines"><br>**11 Contour lines** · L1–L2 | <img src="docs/previews/12-particle-globe.gif" width="250" alt="Particle globe"><br>**12 Particle globe** · L2–L3 |
+| <img src="docs/previews/13-cursor-ripples.gif" width="250" alt="Cursor ripples"><br>**13 Cursor ripples** · L2–L3 | <img src="docs/previews/14-liquid-glass.gif" width="250" alt="Liquid glass"><br>**14 Liquid glass** · L2–L3 | <img src="docs/previews/15-still-gradient.png" width="250" alt="Still gradient"><br>**15 Still gradient** · L1 |
+
+**How it chooses:** your own artwork first, then a style you name ("use the mesh gradient", "background 11"), otherwise it picks by the brand's intensity level (L1 quiet, L2 confident, L3 expressive) and personality.
+
+**How to configure:** every site gets the same settings, so you can retune the background without touching drawing code:
+
+```css
+/* styles/tokens.css */
+--bg-speed: 1;         /* 0 = frozen, 2 = double speed */
+--bg-intensity: 0.6;   /* 0–1 visibility */
+--bg-color-1: var(--color-accent);
+--bg-scrim: 0.5;       /* shading behind text */
+```
+
+```js
+// scripts/background.js
+const BG_CONFIG = { style: 'flow-lines', source: null, scope: 'page', density: 1, interactive: true, maxFps: 60 };
+```
+
+**[Full backgrounds guide →](BACKGROUNDS.md)** covers each style, the skill it uses, every setting, own-artwork handling, and recipes per industry. For an interactive version, open [`docs/background-gallery.html`](docs/background-gallery.html) locally in a browser.
 
 ## Output
 

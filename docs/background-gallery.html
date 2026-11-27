@@ -559,6 +559,25 @@ class Runner {
   destroy() { cancelAnimationFrame(this.raf); this.ro.disconnect(); this.io.disconnect(); runners.delete(this); }
 }
 
+// ---------- export mode (#export): renders preview frames for the README ----------
+if (location.hash === '#export') {
+  (async () => {
+    try { await document.fonts.ready; } catch (e) {}
+    const W = 640, H = 400, out = [];
+    demos.forEach((d, i) => {
+      const c = document.createElement('canvas'); c.width = W; c.height = H;
+      const ctx = c.getContext('2d'), p = { x: 0, y: 0, active: false };
+      const inst = d.make(ctx, W, H, { dpr: 1 });
+      let t = 0; const step = () => { inst.draw(t, p); t += 1 / 60; };
+      if (d.static) { step(); out.push(`FRAME ${i} 0 ${c.toDataURL('image/png')}`); return; }
+      for (let k = 0; k < 180; k++) step();
+      for (let f = 0; f < 36; f++) { for (let k = 0; k < 5; k++) step(); out.push(`FRAME ${i} ${f} ${c.toDataURL('image/jpeg', 0.9)}`); }
+    });
+    document.body.innerHTML = '<pre id="frames">' + out.join('\n') + '</pre>';
+  })();
+  return;
+}
+
 // ---------- build the grid ----------
 const grid = document.getElementById('grid');
 demos.forEach((d, i) => {

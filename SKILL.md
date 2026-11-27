@@ -97,7 +97,9 @@ Choose in this order:
 2. **User named a style** → use that row of the menu and tune its strength to the intensity level.
 3. **Otherwise** → pick from the menu by intensity level and brand personality. The default is `anthropic-skills:algorithmic-art` with an algorithm derived from the personality adjectives (e.g. "precise" → ordered flow lines; "warm" → soft organic noise; "bold" → high-energy particles), because an invented algorithm is the most brand-specific option.
 
-Whatever the choice, the background is an expression of the brand, not decoration, and it follows the shared rules in the reference: token colours, content stays legible, fixed behind content, pauses when the tab is hidden, a still frame under reduced motion, and speed from `--bg-speed`.
+Whatever the choice, expose the **standard settings** from the reference: the `--bg-*` tokens in `tokens.css` (speed, intensity, colours, scrim) and the `BG_CONFIG` block at the top of `background.js` (style, source, scope, density, interactive, maxFps). That way the user can retune or swap the background later without touching drawing code.
+
+The background is an expression of the brand, not decoration, and it follows the shared rules in the reference: token colours, content stays legible, fixed behind content, pauses when the tab is hidden, a still frame under reduced motion, and speed from `--bg-speed`.
 
 Level 1: a still render, barely moving texture, or a plain CSS gradient (menu row 15) is often best. Level 3: the background can respond to cursor or scroll.
 

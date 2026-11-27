@@ -3,11 +3,50 @@
 Read this in Step 4. It has two parts: **A. Choosing a generated background** and **B. Using the user's own artwork**. If the user supplied artwork, go straight to B.
 
 ## Contents
+- Standard settings (every background uses these)
 - Choosing: the decision order
 - A. Generated background menu (table)
 - A. Shared rules for every generated background
 - B. User's own artwork (image, video, code art, embed)
 - B. Shared rules for own artwork
+
+---
+
+## Standard settings (every background uses these)
+
+Every site exposes the same background settings in the same two places, whatever style was chosen. This lets the user (or a later session) change the background without reading the drawing code, so always write them, with a comment on each.
+
+**1. CSS tokens** in `styles/tokens.css`, for look and speed:
+
+```css
+:root {
+  --bg-speed: 1;          /* 0 = frozen, 0.5 = half speed, 2 = double */
+  --bg-intensity: 0.6;    /* 0–1: how visible the background is (opacity / contrast) */
+  --bg-color-1: var(--color-accent);     /* colours the background draws with,  */
+  --bg-color-2: var(--color-secondary);  /* always pointing at design tokens     */
+  --bg-color-3: var(--color-surface);
+  --bg-scrim: 0.5;        /* 0–1: darkening/lightening behind text for legibility */
+}
+```
+
+Default `--bg-intensity` by level: Level 1 = 0.3, Level 2 = 0.55, Level 3 = 0.85.
+
+**2. A `BG_CONFIG` block** at the top of `scripts/background.js`, for behaviour:
+
+```js
+const BG_CONFIG = {
+  style: 'flow-lines',   // menu row slug (see table), or 'image' | 'video' | 'code' | 'embed'
+  source: null,          // own artwork path, e.g. 'assets/background/hero.mp4'
+  scope: 'page',         // 'page' = fixed behind everything, 'hero' = hero section only
+  density: 1,            // 0.25–2: multiplier for particles / lines / dots
+  interactive: true,     // reacts to cursor and scroll (always off on touch + reduced motion)
+  maxFps: 60,            // lower (e.g. 30) for heavy styles or Level 1 calm
+};
+```
+
+The script reads the CSS tokens at start-up (and again on theme change) with `getComputedStyle(document.documentElement)`, so changing a colour, speed or intensity in `tokens.css` needs no JS edit. Styles that have no meaning for a setting ignore it (e.g. `density` for a still gradient) and say so in the comment.
+
+Slugs for `style`: `flow-lines`, `particles`, `mesh-gradient`, `atmospheric-light`, `perspective-grid`, `dither`, `laser-beam`, `preset-waves`, `designer-scene`, `gooey-blobs`, `contour-lines`, `particle-globe`, `cursor-ripples`, `liquid-glass`, `still-gradient`.
 
 ---
 
